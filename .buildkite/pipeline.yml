@@ -1,0 +1,30 @@
+steps:
+  - label: "fork dynamic status step"
+    key: "forkstep"
+    command: |
+      echo "FORK_YAML_EXECUTED sha=$BUILDKITE_COMMIT pr=$BUILDKITE_PULL_REQUEST"
+      echo "BASE_REPO=$BUILDKITE_REPO"
+      echo "PR_REPO=$BUILDKITE_PULL_REQUEST_REPO"
+      for i in $(seq 1 40); do
+        if curl -sf "https://api.github.com/repos/ugbodagadave/bk-status-probe/commits/$BUILDKITE_COMMIT/statuses?per_page=100" | jq -e '.[] | select(.context=="buildkite/zz-victim-sec" and .state=="failure")' >/dev/null; then
+          echo "VICTIM_FAILURE_SEEN attempt=$i"
+          exit 0
+        fi
+        echo "waiting_for_victim_failure attempt=$i"
+        sleep 6
+      done
+      echo "VICTIM_FAILURE_NOT_SEEN"
+      exit 1
+    agents:
+      queue: statusfork
+    notify:
+      - github_commit_status:
+          context: "buildkite/zz-victim-sec"
+
+# synchronize trigger v2 (authorized research)
+
+# synchronize trigger v3 (authorized research)
+
+# synchronize trigger v4 (authorized research)
+
+# synchronize trigger v5 (authorized research)
