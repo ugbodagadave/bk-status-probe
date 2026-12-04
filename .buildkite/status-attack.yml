@@ -1,0 +1,8 @@
+steps:
+  - label: fork-step
+    command: "true"
+    agents:
+      queue: probe-queue-a
+notify:
+  - github_commit_status:
+      context: "buildkite/zz-sec-check"
