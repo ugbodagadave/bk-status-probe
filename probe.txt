@@ -1,1 +1,1 @@
-status-gate probe C3 github_check 2026-12-04T11:27:45Z
+case variant C4 2026-12-04T11:39:02Z
